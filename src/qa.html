@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Контрольная проверка · Группа 21</title>
+<style>body{font:16px/1.5 Arial;color:#1c233b;margin:20px}button{background:#5842c9;border:none;color:white;padding:13px;border-radius:10px;font:inherit}iframe{border:1px solid #bbb;height:800px}div{overflow:auto}li{color:#106150}h1{font-size:24px}</style>
+<h1>Проверка MVP · Группа 21</h1><p>Тест использует отдельный учебный журнал. Записи приложения не изменятся.</p>
+<button id="go">Запустить проверку</button><ol id="list"></ol><p id="statusText"></p><div id="screen"></div>
+<script>
+const source=/*APP*/;
+const key='review21.qa.'+Date.now();
+const list=document.getElementById('list'),state=document.getElementById('statusText');
+const wait=()=>new Promise(r=>setTimeout(r,90));
+let frame;
+async function openFrame(width,deny=false){
+ frame=document.createElement('iframe');frame.width=width;
+ document.getElementById('screen').replaceChildren(frame);
+ const ready=new Promise(r=>frame.onload=r);
+ frame.srcdoc=source.replace('review21.education.v1',key).replace('<script>',deny?'<script>Object.defineProperty(window,"localStorage",{get(){throw Error("blocked")}});':'<script>');
+ await ready;await wait();
+ frame.contentDocument.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();frame.contentWindow.location.hash=a.hash;}
+ });
+}
+const doc=()=>frame.contentDocument,el=s=>doc().querySelector(s);
+const click=s=>el(s).click();
+const assert=(x,label)=>{if(!x)throw Error(label);let row=document.createElement('li');row.textContent='OK · '+label;list.append(row)};
+const count=()=>JSON.parse(localStorage.getItem(key)||'[]').length;
+const widthOK=()=>doc().documentElement.scrollWidth<=frame.contentWindow.innerWidth;
+document.getElementById('go').onclick=async function(){
+ this.disabled=true;list.textContent='';state.textContent='Проверяем…';
+ try{
+ localStorage.removeItem(key);
+ await openFrame(1366);
+ assert(widthOK(),'Широкий экран 1366 px, форма помещается');
+ click('#submit');assert(el('#error').textContent.includes('название'),'Пустая форма — подсказка о названии');
+ el('#title').value='Статья';el('#abstract').value='мало';click('#submit');assert(el('#error').textContent.includes('аннотацию')&&!count(),'Короткая аннотация не записана');
+ click('#example');click('#yes');
+ const proto=frame.contentWindow.Storage.prototype,old=proto.setItem;
+ proto.setItem=()=>{throw new Error('quota')};click('#submit');proto.setItem=old;
+ assert(el('#error').textContent.includes('Не удалось')&&!count(),'Отказ хранилища — сообщение, нет записи');
+ click('#submit');assert(count()===4&&doc().querySelectorAll('[data-choose]').length===3,'№ 003 сохранена, три кандидата');
+ click('#submit');assert(count()===4,'Повтор не создал запись');
+ click('[data-choose]');click('#cancel');assert(count()===4,'Отмена назначения не изменила данные');
+ await openFrame(360);click('#to-journal');await wait();
+ assert(widthOK()&&el('[data-open="3"]'),'Повторное открытие, журнал на 360 px');
+ click('[data-open="3"]');await wait();
+ assert(widthOK()&&el('[data-choose]'),'Форма и рекомендации на 360 px');
+ click('[data-choose]');click('#yes');
+ assert(count()===5&&!el('[data-choose]')&&el('#result').textContent.includes('Анна Белова'),'Подтверждена Анна Белова, повтор недоступен');
+ click('#to-metrics');await wait();
+ assert(widthOK()&&Array.from(doc().querySelectorAll('.stats b'),n=>n.textContent).join('/')==='3/2/1/2/100%','Метрики на 360 px совпали с пятью событиями');
+ click('#to-journal');await wait();click('[data-open="2"]');await wait();
+ assert(!el('[data-choose]')&&el('#result').textContent.includes('ручной проверки'),'Назначение для непрофильной статьи недоступно');
+ await openFrame(360,true);assert(el('#submit').disabled&&el('#warning').textContent.includes('отключена'),'При запрете чтения запись отключена');
+ await openFrame(360);click('#to-journal');await wait();
+ assert(el('#journal').textContent.includes('Анна Белова'),'Назначение сохранилось после повторного открытия');
+ click('#to-metrics');await wait();state.textContent='Все проверки пройдены. Внизу показана тестовая панель шириной 360 px.';
+ }catch(e){state.textContent='Проверка остановлена. '+e.message}
+ finally{this.disabled=false}
+};
+</script></html>

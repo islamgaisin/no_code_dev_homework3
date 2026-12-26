@@ -1,0 +1,416 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рецензент · Подбор экспертов</title><style>*{box-sizing:border-box} :root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#1c233b;background:#f6f7fb;--purple:#5842c9;--gray:#596580;--line:#e1e4ef}
+body,p,h1,h2,h3{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a{touch-action:manipulation}button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}.wrap{max-width:1184px;margin:auto;padding:0 32px}header{background:white;border-bottom:1px solid var(--line)}.bar,.brand,nav,a,.demo,.between,.hint,.note,.label,footer,.person,.actions,.pills,.stats,.row{display:flex;align-items:center}.bar{height:78px;gap:72px}.brand{gap:11px;font-size:1.38rem;font-weight:750;letter-spacing:-.7px}nav{gap:30px;height:100%}nav a{gap:8px;color:var(--gray);height:100%;font-size:.96rem;font-weight:600;border-bottom:3px solid transparent;padding:3px 4px 0}nav a.on,nav a:hover{color:var(--purple);border-color:var(--purple)}.demo,.badge,.tag{border-radius:8px;font-size:.875rem;line-height:1.4;padding:6px 11px;font-weight:500;display:inline-flex;gap:7px;align-items:center}.demo,.tag{background:#f0edff;color:#5240b5}.demo{margin-left:auto}.badge{background:#eef1f7;color:#52617c}.ok{background:#e2f6ef;color:#116950}.warn{color:#8f5409;background:#fff2dc}
+i{display:inline-flex;align-items:center;flex:none}i svg{width:1.16em;height:1.16em}h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.22;letter-spacing:-1px;margin-bottom:8px}h2{font-size:1.23rem;letter-spacing:-.35px;line-height:1.32}h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.24px}p,small,footer{color:var(--gray)}small{font-size:.84rem} .intro{margin:36px 0 25px}.columns{display:grid;grid-template-columns:1.08fr 1fr;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:27px 28px;box-shadow:0 3px 9px #202f5505;min-width:0}.between,footer,.row{justify-content:space-between;gap:10px;flex-wrap:wrap}.link{color:var(--purple);font-size:.9rem}.link:hover{text-decoration:underline}label,.label{margin-top:21px;font-weight:600;font-size:.93rem;display:block;margin-bottom:7px}.label{display:flex}.label label{margin:0}.label small{font-weight:400}input,select,textarea{width:100%;background:white;border:1px solid #cfd4e2;border-radius:10px;padding:11px 13px;display:block;min-width:0}select{appearance:none;padding-right:34px;text-overflow:ellipsis}.select{position:relative}.select:after{content:'';position:absolute;right:18px;top:40%;width:7px;height:7px;border-right:2px solid #646f87;border-bottom:2px solid #646f87;transform:rotate(45deg);pointer-events:none}::placeholder{color:#737e96}textarea{resize:vertical;min-height:130px}input:focus,select:focus,textarea:focus,:focus-visible{outline:3px solid #e8e4ff;border-color:#8571ef}.result:focus{outline:none}.primary,.secondary{padding:12px 19px;border-radius:10px;background:var(--purple);color:white;min-height:44px}.primary:hover{background:#4430ae}.secondary{background:#f0edff;color:#503aba}.secondary:hover{background:#e6e1ff}.wide{width:100%;margin-top:22px}.hint,.note{font-size:.875rem;gap:9px;color:var(--gray)}.hint{margin-top:14px;justify-content:center}.note{padding:15px 16px;border-radius:11px;background:#f5f6fb;align-items:flex-start}.note i{color:var(--purple);margin-top:2px}.result{display:flex;flex-direction:column;overflow-wrap:anywhere}.waiting{margin:auto;text-align:center;padding:20px 0 36px}.waiting svg{max-width:95%}.waiting h3{margin:12px 0 7px}.waiting p{max-width:365px;margin:auto}.hint i{font-size:.88rem}footer{margin:28px 0 36px;padding:20px 0;border-top:1px solid var(--line);font-size:.875rem}
+.person,.row{padding:16px 0;border-top:1px solid var(--line);gap:12px}.avatar{flex:none;color:#5141b8;background:#efebff;font-size:.96rem;font-weight:bold;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.person:nth-child(even) .avatar{background:#dff5ef;color:#147662}.person div,.row div{min-width:0;overflow-wrap:anywhere}.person button{margin-left:auto}.person p,.desc,.row p,dialog p,.annotation{font-size:.91rem;margin:4px 0}.person small{display:block}.pills{gap:6px;flex-wrap:wrap;margin:10px 0 20px}.tag{padding:4px 9px}.paper{margin:18px 0 10px}.result .link{margin-top:auto;padding-top:16px}.actions{gap:12px;flex-wrap:wrap;justify-content:flex-end;margin-top:22px}.row .main{flex:1;min-width:170px}.row:first-child{border:0}.row .link{padding:7px 0;text-align:left;font-size:1rem;justify-content:flex-start}.stats{gap:14px;align-items:stretch;margin-bottom:22px}.stats>div{flex:1;padding:20px}.stats b{font-size:2rem;display:block;color:#403197;margin:5px 0}.stats p{font-size:.9rem}.stats small{display:block}.track{height:12px;display:flex;background:#f2effc;border-radius:10px;overflow:hidden;margin:16px 0}.track span:first-child{background:#5e49d0}.track span:nth-child(2){background:#b4a9fb}.track span:last-child{background:#e9a448}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--gray)}.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#5e49d0;margin-right:6px;border-radius:3px}.legend span:nth-child(2):before{background:#b4a9fb}.legend span:last-child:before{background:#e9a448}details{margin-top:20px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0}dialog{border:none;padding:26px;border-radius:18px;max-width:min(470px,94%);color:inherit;overflow-wrap:anywhere}dialog::backdrop{background:#10133466}dialog p{margin-top:14px}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222946;color:white;border-radius:10px;box-shadow:0 6px 24px #15193133;padding:14px 20px;width:max-content;max-width:90%;pointer-events:none}div[role=alert]:not(:empty){background:#fff0ee;color:#952c28;padding:11px 14px;border-radius:8px;font-size:.92rem;margin-top:14px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:950px){.bar{gap:25px}nav{gap:12px}.wrap{padding:0 20px}.panel{padding:21px}.columns{gap:16px}.stats{display:grid;grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:span 2}}
+@media(max-width:800px){.bar{height:auto;flex-wrap:wrap;gap:12px;padding-top:15px}.brand{font-size:1.18rem;gap:6px}.brand svg{width:31px;height:31px}nav{order:3;justify-content:space-between;width:100%;height:46px;gap:4px}nav a{font-size:.91rem;gap:5px;padding-inline:0}.demo{font-size:.8rem;padding:5px 8px;gap:5px}.columns{grid-template-columns:100%}.wrap{padding-inline:16px}.intro{margin:24px 0 19px}.intro p{font-size:.96rem}.panel{padding:19px 16px;border-radius:15px}.hint{align-items:flex-start}.stats{gap:10px}.stats>div{padding:14px}.stats b{font-size:1.7rem}.waiting{padding:20px 0}.waiting svg{width:180px}.person{flex-wrap:wrap}.person div{flex:1;min-width:150px}.person button{padding:9px 13px}.row{align-items:flex-start}.between h2{font-size:1.12rem}.link{font-size:.875rem}#example{min-height:32px}.result{scroll-margin:10px}footer{margin:20px 0}}
+@media(max-width:385px){.demo i,nav i{display:none}.brand{font-size:1rem}.demo{font-size:.76rem}.bar{gap:6px}.stats p{overflow-wrap:anywhere}.avatar{display:none}.person button{margin:0}}
+.cr{margin-bottom:20px;padding-block:20px;overflow-wrap:anywhere}
+.cr-form,.cr-tools{display:flex;gap:12px;align-items:center}.cr-form{margin:12px 0 10px}.cr-form input{flex:1}.cr-form button{white-space:nowrap}.cr-tools{gap:20px;flex-wrap:wrap}
+.cr details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:.92rem;color:var(--gray)}
+.cr summary{font-weight:500;cursor:pointer}.cr details p{margin:7px 0}
+#crFeedback:not(:empty){font-size:.94rem;margin-top:12px}.positive{color:#17674d}.negative{color:#9e3327}
+#crPreview{background:#f6f6fd;border-radius:10px;padding:14px 16px;margin-top:12px}
+.cr-meta{flex:1;min-width:190px}.cr-meta small,.cr-meta a{display:block;margin-top:3px}
+#crHistory{max-height:300px;overflow:auto;margin-top:10px}
+@media(max-width:640px){.cr-form{display:grid;grid-template-columns:100%}.cr-tools{gap:14px}.cr-tools button{min-height:32px}.cr-meta{flex-basis:100%}#crApply{width:100%}.cr{padding:16px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5842ce"/><path d="M8 11Q16 10 20 15Q24 10 32 11V27Q25 26 20 30Q15 26 8 27Z" fill="#fff"/><path d="M20 15V30" stroke="#5842ce" stroke-width="2.4"/><path d="m23 19 2 2 4-5" fill="none" stroke="#5842ce" stroke-width="1.8"/></svg>Рецензент</div>
+<nav id="nav"></nav><span class="demo"><i data-icon="lab"></i>Учебная версия</span></div></header>
+<main class="wrap">
+<div id="warning" role="alert"></div>
+<section id="match">
+<div class="intro"><h1>Подбор рецензента</h1><p>Загрузите опубликованную статью по DOI или заполните форму вручную.</p></div>
+<section class="panel cr">
+<div class="between"><h2>Импорт по DOI</h2><span class="tag">Crossref</span></div>
+<form id="crSearch" class="cr-form">
+<input id="crInput" type="text" autocomplete="off" spellcheck="false" maxlength="260" aria-label="DOI опубликованной статьи" placeholder="10.1162/tacl_a_00345 или ссылка doi.org">
+<button id="crGet" class="primary">Получить данные</button></form>
+<div class="between cr-links"><div class="cr-tools"><button id="crDemo" class="link">Пример импорта</button><button id="crBad" class="link">Пример ошибки</button></div><small>В Crossref передаётся только DOI.</small></div>
+<p id="crFeedback" role="status"></p>
+<div id="crPreview" hidden><div class="between"><div class="cr-meta"><strong id="crTitle"></strong><small id="crInfo"></small><a class="link" id="crSource" target="_blank" rel="noopener noreferrer"></a></div><button class="secondary" id="crApply">Перенести в форму</button></div></div>
+<details id="crDetails"><summary id="crSummary">Импорт из Crossref</summary>
+<p class="desc">Здесь хранятся последние 20 карточек и 100 операций этого браузера. Повтор использует сохранённую карточку. Учебная заявка появится после проверки тематики.</p>
+<button class="link" id="crExport">Скачать журнал импорта</button><div id="crHistory"></div></details>
+</section>
+<div class="columns">
+<form class="panel" id="entry" novalidate>
+<div class="between"><h2>Данные статьи</h2><button class="link" id="example" type="button"><i data-icon="copy"></i>Пример без DOI</button></div>
+<label for="conf">Конференция</label><div class="select"><select id="conf"></select></div>
+<label for="title">Название статьи</label><input id="title" maxlength="180" placeholder="Введите название работы" required>
+<div class="between label"><label for="abstract">Аннотация</label><small id="count">0 / 4 000</small></div>
+<textarea id="abstract" rows="6" required maxlength="4000" placeholder="Опишите цель, методы и результаты исследования. Минимум 30 символов."></textarea>
+<div id="error" role="alert"></div>
+<button class="primary wide" id="submit"><i data-icon="search"></i>Проверить и подобрать</button>
+<p class="hint"><i data-icon="lock"></i>Только учебные данные. Записи хранятся в этом браузере.</p>
+</form>
+<section class="panel result" id="result" tabindex="-1" aria-live="polite"></section>
+</div></section>
+<section id="journal" hidden></section><section id="metrics" hidden></section>
+<footer><span>Группа 21 · Учебный проект</span><button class="link" id="help">Как работает подбор</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalName"><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="empty">
+<div class="between"><h2>Результат подбора</h2><span class="badge">8 экспертов</span></div>
+<div class="waiting">
+<svg viewBox="0 0 310 180" width="278" aria-hidden="true">
+<ellipse cx="153" cy="94" rx="126" ry="62" fill="#f3f1ff" transform="rotate(-14 153 94)"/><ellipse cx="154" cy="94" rx="143" ry="45" stroke="#bdb4f0" stroke-dasharray="4 5" fill="none" transform="rotate(-17 154 94)"/>
+<g transform="rotate(-12 135 88)"><rect x="94" y="30" width="86" height="116" rx="10" stroke="#ac9de9" fill="#e1dcff" stroke-width="2"/></g>
+<rect x="113" y="27" width="89" height="119" rx="10" fill="white" stroke="#7761df" stroke-width="2.5"/>
+<path d="M130 48H155M130 62H185M130 74H179M130 86H184M130 98H170M130 110H160" stroke="#d4cbfd" stroke-width="5" stroke-linecap="round"/><path d="M130 48H155" stroke="#7257d4" stroke-width="5" stroke-linecap="round"/>
+<path d="M213 124L240 151" stroke="#4735ac" stroke-width="13" stroke-linecap="round"/><circle cx="194" cy="105" r="32" fill="#f6f7ff" stroke="#5946c9" stroke-width="7"/><circle cx="194" cy="97" r="9" fill="#8875ed"/><path d="M177 119C177 102 211 102 211 119Q194 133 177 119" fill="#8875ed"/>
+<path d="M62 65l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#9381f4"/><path d="M235 21l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#31af90"/><circle cx="78" cy="133" r="5" fill="#43ba9c"/><circle cx="264" cy="83" r="4" fill="#b5aaf8"/>
+</svg>
+<h3>Здесь появятся рекомендации</h3><p>Укажите название и аннотацию. Система проверит совпадение тем и предложит до трёх рецензентов.</p>
+</div>
+<div class="note"><i data-icon="info"></i><span>Решение принимает программный комитет. Статьи с низким совпадением остаются на ручной проверке.</span></div></template>
+<script>'use strict';
+const StoreKey='review21.education.v1';
+const dictionary={
+ 'обработка языка':'обработк.{0,18}язык|nlp|языков.{1,4} модел|language model|лингвист|текст',
+ 'эмбеддинги':'эмбеддинг|embedding|векторн.{1,6} представлен|specter',
+ 'тематические модели':'тематическ.{1,6} модел|lda|topic model',
+ 'ранжирование':'ранжир|ranking|рекомендател|подбор.{0,12}реценз|рекомендаци|recommend',
+ 'нейросети':'нейр(онн|осет)|глубок.{1,4} обуч|bert|трансформер|neural|deep learning',
+ 'машинное обучение':'машинн.{1,4} обуч|machine learning|классификац|обучени.{1,3}модел|регресси',
+ 'анализ данных':'анализ.{0,4} данн|data (science|analysis)|кластеризац|статистическ',
+ 'компьютерное зрение':'зрени|изображен|сегментац|computer vision|image',
+ 'графы':'граф(ов|ы|а|е|ах)|graph|сетевая структур',
+ 'образование':'обучени.{0,4} студент|образовани|студент|educat|учебн|педагог',
+ 'электронное обучение':'онлайн.курс|дистанционн|e-learning|цифров.{1,4} сред|lms',
+ 'оценивание':'успеваемост|оцениван|экзамен|assessment|тестировани',
+ 'медицина':'медицин|пациент|клинич|medical|patient',
+ 'диагностика':'диагностик|diagnos|рентген|томограф',
+ 'биоинформатика':'биоинформат|геном|genom|bioinformat|белк'
+};
+const tags=Object.keys(dictionary);
+const conferences=[
+ ['Искусственный интеллект и анализ данных',[0,1,2,3,4,5,6,7,8]],
+ ['Цифровые технологии в образовании',[9,10,11,6,3]],
+ ['Медицинская информатика',[12,13,14,7,5]]
+];
+const experts=[
+ ['Анна Белова','Компьютерная лингвистика',[0,1,2,4]],
+ ['Михаил Орлов','Рекомендательные системы',[3,1,8,5]],
+ ['Ирина Соколова','Анализ научных текстов',[0,2,3,6]],
+ ['Денис Ким','Компьютерное зрение',[7,4,5,13]],
+ ['Софья Миронова','Цифровая педагогика',[9,10,11,3]],
+ ['Олег Власов','Образовательная аналитика',[6,9,11,5]],
+ ['Мария Волкова','Медицинские изображения',[12,13,7,4]],
+ ['Илья Лебедев','Биоинформатика',[12,14,6,8]]
+];
+const demo=[
+ [0,'Подбор рецензентов для научных конференций','Система сопоставляет научные тексты с публикациями экспертов. Для ранжирования используются эмбеддинги SPECTER2, тематическое моделирование LDA и нейросеть SciBERT.'],
+ [1,'Анализ успеваемости студентов онлайн-курсов','Исследуем результаты оценивания студентов в LMS. Анализ данных помогает преподавателям выявить сложные учебные задания.'],
+ [0,'Архитектура городских площадей XIX века','По архивным материалам исследуется застройка городских площадей и изменение планировки улиц.']
+];
+function normalize(s){return s.trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ')}
+function predict(c,t,a){
+ const raw=normalize(t+' '+a);
+ const hits=tags.map((tag,i)=>new RegExp(dictionary[tag],'iu').test(raw)?i:-1).filter(i=>i>=0);
+ const scope=hits.filter(i=>conferences[c][1].includes(i));
+ const ranked=experts.map((e,id)=>({id,match:e[2].filter(i=>hits.includes(i))})).filter(x=>x.match.length).sort((a,b)=>b.match.length-a.match.length||a.id-b.id).slice(0,3);
+ return {scope,ranked,ok:scope.length>=2};
+}
+function check(c,t,a){
+ if(!Number.isInteger(c)||!conferences[c])return 'Выберите конференцию.';
+ if(normalize(t).length<5||t.length>180||!/[а-яёa-z]/i.test(t))return 'Введите название статьи от 5 до 180 символов с буквами.';
+ if(normalize(a).length<30||a.length>4000||!/[а-яёa-z]/i.test(a))return 'Введите аннотацию от 30 до 4000 символов с буквами.';
+}
+function apply(events,input,at=new Date().toISOString()){
+ const {type,c,t,a,id,who}=input;
+ if(type==='submitted'){
+  const msg=check(c,t,a); if(msg)throw Error(msg);
+  const old=events.find(e=>e.type===type&&e.c===c&&normalize(e.t)===normalize(t));
+  if(old)return {events,id:old.id,duplicate:true};
+  const item={type,id:events.filter(e=>e.type===type).length+1,c,t:t.trim(),a:a.trim(),at,training:true,...predict(c,t,a)};
+  return {events:events.concat(item),id:item.id};
+ }
+ const paper=events.find(e=>e.id===id);
+ if(!paper||type!=='assigned'||!paper.ok||!paper.ranked.some(x=>x.id===who))throw Error('Назначение недоступно. Проверьте статью и список кандидатов.');
+ if(events.some(e=>e.id===id&&e.type==='assigned'))throw Error('Рецензент уже назначен. Откройте запись в журнале.');
+ return {events:events.concat({type,id,who,at,training:true}),id};
+}
+function samples(){
+ let log=[];
+ for(const [i,[c,t,a]] of [demo[1],demo[2]].entries()){
+  log=apply(log,{type:'submitted',c,t,a},'2026-12-01T10:0'+i+':00Z').events;
+ }
+ return apply(log,{type:'assigned',id:1,who:4},'2026-12-01T10:03:00Z').events;
+}
+function metrics(events){
+ const submitted=events.filter(e=>e.type==='submitted'), n=submitted.length;
+ const fit=submitted.filter(e=>e.ok).length;
+ const assigned=events.filter(e=>e.type==='assigned').length;
+ return {n,fit,review:n-fit,assigned,share:fit?Math.round(100*assigned/fit)+'%':'—'};
+}
+function readLog(storage){
+ const raw=storage.getItem(StoreKey); if(raw===null)return samples();
+ const log=JSON.parse(raw);
+ if(!Array.isArray(log))throw Error('Формат данных не распознан.');
+ let verified=[];
+ for(const e of log){
+  const next=apply(verified,e,e.at);
+  if(next.duplicate||JSON.stringify(next.events.at(-1))!==JSON.stringify(e)||!Number.isFinite(Date.parse(e.at)))throw Error('Неверные данные.');
+  verified=next.events;
+ }
+ return verified;
+}
+function writeLog(storage,input,previous){
+ const current=readLog(storage);
+ if(JSON.stringify(previous)!==JSON.stringify(current))throw Error('Журнал изменился в другой вкладке. Обновите страницу.');
+ const result=apply(current,input);
+ if(!result.duplicate)storage.setItem(StoreKey,JSON.stringify(result.events));
+ return result;
+}
+if(typeof module!=='undefined')module.exports={apply,samples,metrics,readLog,writeLog,demo,check,predict};
+
+'use strict';
+// The external catalogue is read-only. Only a DOI is sent to Crossref.
+const crKey='review21.crossref.v1';
+const crExample='10.1162/tacl_a_00345';
+const crMissing='10.5555/reviewer21-invalid-20261226';
+function crNormalize(raw){
+ const s=String(raw).trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'').trim().toLowerCase();
+ return s.length<=220&&/^10\.\d{4,9}\/[a-z\d._;():+/-]+$/.test(s)&&!s.split('/').some(p=>!p||p==='.'||p==='..')?s:'';
+}
+function crText(text){
+ if(typeof text!=='string')return '';
+ const names={lt:'<',gt:'>',amp:'&',quot:'"',apos:"'",nbsp:' '};
+ return text.replace(/<(?:jats:)?title[^>]*>\s*abstract\s*<\/(?:jats:)?title>/ig,' ')
+ .replace(/<[^>]*>/g,' ').replace(/&(lt|gt|amp|quot|apos|nbsp|#\d+|#x[0-9a-f]+);/ig,(s,n)=>{
+ if(n[0]!=='#')return names[n.toLowerCase()];
+ const cp=n[1].toLowerCase()==='x'?parseInt(n.slice(2),16):Number(n.slice(1));
+ return cp>0&&cp<=1114111?String.fromCodePoint(cp):' ';
+ }).replace(/\s+/g,' ').trim();
+}
+function crEndpoint(doi){return 'https://api.crossref.org/works/'+doi.split('/').map(encodeURIComponent).join('/')}
+function crLoad(store){
+ const s=store.getItem(crKey);
+ const db=s===null?{cards:[],history:[]}:JSON.parse(s);
+ if(!Array.isArray(db.cards)||!Array.isArray(db.history)||db.cards.some(x=>!x.doi||x.doi!==crNormalize(x.doi)||typeof x.title!=='string'||typeof x.abstract!=='string'))throw Error('Invalid registry');
+ return db;
+}
+async function crLookup(raw,store,send,limit=20000){
+ const doi=crNormalize(raw),at=new Date().toISOString();
+ const blocked=()=>({event:{at,doi,kind:'storage',message:'Не удалось сохранить импорт. Проверьте доступ к хранилищу и свободное место.'}});
+ let before;
+ try{before=crLoad(store)}catch{return blocked()}
+ let http=null,calls=0;
+ function finish(kind,message,card=null){
+  const event={at,doi,kind,http,calls,message};
+  if(card)Object.assign(event,{title:card.title,abstractChars:card.abstract.length});
+  try{
+   const db=crLoad(store);
+   if(card&&kind!=='cached')db.cards=[card,...db.cards.filter(x=>x.doi!==doi)].slice(0,20);
+   event.cardCount=db.cards.length;
+   db.history=[...db.history,event].slice(-100);
+   store.setItem(crKey,JSON.stringify(db));
+   return {event,card};
+  }catch{return blocked()}
+ }
+ if(!doi)return finish('invalid','Проверьте DOI. Пример — '+crExample+'. Запрос не отправлен.');
+ const known=before.cards.find(x=>x.doi===doi);
+ if(known)return finish('cached','Карточка уже сохранена. Повторный запрос не потребовался.',known);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),limit);
+ try{
+  calls++;
+  const response=await send(crEndpoint(doi),{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}});
+  http=response.status;
+  if(http===404)return finish('missing','Crossref не нашёл публикацию. Проверьте DOI или заполните форму вручную.');
+  if(http===429)return finish('limited','Crossref ограничил частоту запросов. Повторите позже.');
+  if(!response.ok)return finish('service','Crossref временно недоступен. Повторите запрос позже.');
+  const payload=await response.json(),m=payload?.message;
+  const title=crText(m?.title?.[0]),abstract=crText(m?.abstract);
+  if(!title||crNormalize(m?.DOI)!==doi)return finish('wrong','Ответ Crossref не соответствует DOI или в нём нет названия. Проверьте данные.');
+  const card={doi,title,abstract,year:m?.published?.['date-parts']?.[0]?.[0]||null,at};
+  return abstract?finish('imported','Название и аннотация получены. Проверьте данные перед переносом.',card):
+   finish('partial','В Crossref нет аннотации. Перенесите название и добавьте аннотацию вручную.',card);
+ }catch(e){
+  if(e.name==='SyntaxError')return finish('wrong','Не удалось прочитать ответ Crossref.');
+  return ctrl.signal.aborted?finish('timeout','Время ожидания истекло. Повторите запрос.'):finish('network','Нет связи с Crossref. Проверьте интернет или заполните форму вручную.');
+ }finally{clearTimeout(timer)}
+}
+if(typeof module!=='undefined')module.exports={crLookup,crLoad,crNormalize,crEndpoint,crKey,crExample,crMissing};
+
+const $=id=>document.getElementById(id);
+const iconPaths={
+ search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+ book:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4m-4 4h4"/>',
+ bars:'<path d="M4 20V10m7 10V4m7 16v-7" stroke-width="3"/>',
+ lab:'<path d="M9 3h6m-5 0v7L4 19q0 2 2 2h12q2 0 2-2l-6-9V3M8 14h8"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>'
+};
+const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[k]+'</svg>';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const no=n=>'№ '+String(n).padStart(3,'0');
+const date=s=>new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'});
+const pages={match:['Подбор','search'],journal:['Журнал','book'],metrics:['Метрики','bars']};
+$('nav').innerHTML=Object.entries(pages).map(([k,[name,img]])=>'<a href="#'+k+'" id="to-'+k+'">'+icon(img)+name+'</a>').join('');
+$('conf').innerHTML=conferences.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
+document.querySelectorAll('i').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+$('empty').content.querySelector('i').innerHTML=icon('info');
+let log,active=null,readOnly=false,timeout;
+function load(){
+ try{log=readLog(localStorage);readOnly=false;$('warning').textContent=''}
+ catch{log=log||samples();readOnly=true;$('warning').textContent='Локальный журнал недоступен. Показаны последние доступные учебные данные. Запись отключена. Разрешите хранение данных и обновите страницу.'}
+ $('submit').disabled=readOnly;
+}
+function toast(msg){clearTimeout(timeout);$('toast').hidden=false;$('toast').textContent=msg;timeout=setTimeout(()=>$('toast').hidden=true,3600)}
+const papers=()=>log.filter(e=>e.type==='submitted');
+const assignment=id=>log.find(e=>e.type==='assigned'&&e.id===id);
+const status=p=>assignment(p.id)?'<span class="badge ok">Назначен рецензент</span>':p.ok?'<span class="tag">Ожидает выбора</span>':'<span class="badge warn">Ручная проверка</span>';
+function dialog(title,content,yes,onYes){
+ $('body').innerHTML='<h2 id="modalName">'+title+'</h2>'+content+'<div role="alert" id="dialogError"></div><div class="actions"><button class="secondary" id="cancel">'+(yes?'Отмена':'Понятно')+'</button>'+(yes?'<button class="primary" id="yes">'+yes+'</button>':'')+'</div>';
+ $('cancel').onclick=()=>$('modal').close();
+ if(yes)$('yes').onclick=onYes;
+ $('modal').showModal();
+}
+function save(input,target){
+ try{
+  if(readOnly)throw Error('Запись отключена.');
+  const result=writeLog(localStorage,input,log);log=result.events;return result;
+ }catch(err){
+ $(target).textContent=err.message.includes('вкладке')?err.message:'Не удалось сохранить изменения. Проверьте разрешение на хранение данных и свободное место. Повторите попытку.';
+ }
+}
+function result(){
+ const p=papers().find(x=>x.id===active);
+ if(!p){$('result').innerHTML=$('empty').innerHTML;return}
+ const chosen=assignment(p.id);
+ let html='<div class="between"><h2>Заявка '+no(p.id)+'</h2>'+status(p)+'</div><h3 class="paper">'+esc(p.t)+'</h3><p class="desc">'+(p.ok?'Тематика подходит':'Недостаточно совпадений')+' · '+p.scope.length+' из '+conferences[p.c][1].length+' тем конференции</p><div class="pills">'+p.scope.map(i=>'<span class="tag">'+tags[i]+'</span>').join('')+'</div>';
+ if(!p.ok)html+='<div class="note">Заявка сохранена для ручной проверки. Для подбора нужны хотя бы две темы конференции. Статья не отклонена.</div>';
+ else{
+ html+='<h3 style="margin-bottom:12px">'+(chosen?'Рецензент назначен':'Рекомендуемые эксперты')+'</h3>';
+ for(const x of p.ranked){
+ if(chosen&&x.id!==chosen.who)continue;
+ const [name,area]=experts[x.id];
+ html+='<div class="person"><span class="avatar">'+name.split(' ').map(w=>w[0]).join('')+'</span><div><b>'+name+'</b><p>'+area+'</p><small>Совпадения ('+x.match.length+') — '+x.match.map(i=>tags[i]).join(', ')+'</small></div>'+(chosen?'':'<button class="secondary" data-choose="'+x.id+'" '+(readOnly?'disabled':'')+' aria-label="Выбрать — '+name+'">Выбрать</button>')+'</div>';
+ }
+ if(chosen)html+='<div class="note">Назначение сохранено в журнале · '+date(chosen.at)+' МСК. Уведомления не отправляются.</div>';
+ }
+ $('result').innerHTML=html+'<div class="between" style="margin-top:18px"><button class="link" id="again">Новая статья</button><a class="link" href="#journal">Открыть журнал</a></div>';
+ $('again').onclick=()=>{$('entry').reset();invalidate();$('title').focus()};
+ $('result').querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>{
+ const who=Number(btn.dataset.choose);
+ dialog('Подтвердите назначение','<p>Заявка '+no(p.id)+' · '+esc(p.t)+'</p><p>Рецензент — <b>'+experts[who][0]+'</b>.</p><p>Изменить назначение в учебной версии нельзя. Письмо эксперту не отправляется.</p>','Назначить',()=>{
+ const r=save({type:'assigned',id:p.id,who},'dialogError');
+ if(r){$('modal').close();result();toast('Рецензент назначен · '+no(p.id))}
+ });
+ });
+}
+function invalidate(){
+ active=null;$('error').textContent='';$('count').textContent=$('abstract').value.length+' / 4 000';result()
+}
+function fill(p){$('conf').value=p.c;$('title').value=p.t;$('abstract').value=p.a;invalidate();active=p.id;result()}
+$('entry').oninput=invalidate;
+$('example').onclick=()=>{
+ const [c,t,a]=demo[0];
+ function paste(){fill({c,t,a});$('title').focus()}
+ if($('title').value||$('abstract').value)dialog('Заменить введённый текст?','<p>Пример заполнит поля формы. Записи в журнале сохранятся.</p>','Заменить',()=>{$('modal').close();paste()});else paste();
+};
+$('entry').onsubmit=e=>{
+ e.preventDefault();const c=+$('conf').value,t=$('title').value,a=$('abstract').value;
+ const error=check(c,t,a);$('error').textContent=error||'';
+ if(error){$(error.includes('название')?'title':'abstract').focus();return}
+ const r=save({type:'submitted',c,t,a},'error');if(!r)return;
+ const p=papers().find(x=>x.id===r.id);
+ if(r.duplicate&&p.a!==a.trim()){
+ dialog('Статья уже есть в журнале','<p>Для этой конференции уже сохранена заявка '+no(p.id)+' с таким названием и другой аннотацией. Данные не изменены. Уточните название или откройте исходную запись.</p>','Открыть запись',()=>{$('modal').close();fill(p);focusResult()});return
+ }
+ fill(p);toast((r.duplicate?'Повторная заявка не создана. Открыта ':'Сохранена заявка ')+no(r.id));focusResult();
+};
+function focusResult(){if(window.innerWidth<=800){$('result').focus();$('result').scrollIntoView()}}
+function journal(){
+ $('journal').innerHTML='<div class="intro"><h1>Журнал заявок</h1><p>Только учебные данные этого браузера. Выберите статью, чтобы открыть результат.</p></div><div class="panel">'+papers().reverse().map(p=>{
+ const x=assignment(p.id);
+ return '<div class="row"><div class="main"><small>'+no(p.id)+' · '+date(p.at)+' МСК · Учебная</small><br><button class="link" data-open="'+p.id+'">'+esc(p.t)+'</button><p>'+conferences[p.c][0]+(x?' · '+experts[x.who][0]:'')+'</p></div>'+status(p)+'</div>'
+ }).join('')+'</div>';
+ $('journal').querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{fill(papers().find(p=>p.id===Number(btn.dataset.open)));location.hash='match';});
+}
+function dashboard(){
+ const {n,fit,review,assigned,share}=metrics(log);
+ const items=[['Все заявки',n,'События подачи'],['По тематике',fit,'От двух совпадений'],['Ручная проверка',review,'Меньше двух тем'],['Назначения',assigned,'Выбор подтверждён'],['Доля назначений',share,assigned+' из '+fit+' по теме']];
+ $('metrics').innerHTML='<div class="intro"><h1>Метрики подбора</h1><p>Все конференции · Весь период · Только учебные данные этого браузера</p></div><div class="stats">'+items.map(([name,v,info])=>'<div class="panel"><p>'+name+'</p><b>'+v+'</b><small>'+info+'</small></div>').join('')+'</div><div class="panel"><h2>Состояние заявок</h2><div class="track">'+[assigned,fit-assigned,review].map(v=>'<span style="width:'+100*v/(n||1)+'%"></span>').join('')+'</div><div class="legend"><span>Назначено · '+assigned+'</span><span>Ожидают выбора · '+(fit-assigned)+'</span><span>Ручная проверка · '+review+'</span></div><details><summary>Как считаются метрики</summary><p>Источник — локальный журнал событий ниже. Каждое событие submitted создаёт одну заявку. Совпадение минимум двух разных тем конференции означает соответствие. Остальные заявки требуют ручной проверки.</p><p>Событие assigned фиксирует одно подтверждённое назначение на заявку. Доля назначений — число таких событий, делённое на число подходящих заявок, в процентах с округлением до целого. Если подходящих заявок нет, выводится прочерк. Повторы и ошибки сохранения не учитываются.</p></details></div><div class="panel" style="margin-top:20px"><div class="between"><h2>События · '+log.length+'</h2><button class="link" id="export">Скачать JSON</button></div><p class="desc">Две исходные заявки от 1 декабря 2026 года добавлены для демонстрации.</p>'+log.slice().reverse().map(e=>'<div class="row"><div class="main"><small>'+no(e.id)+' · '+date(e.at)+' МСК · '+e.type+'</small><p>'+(e.type==='submitted'?esc(e.t):'Назначен эксперт · '+experts[e.who][0])+'</p></div>'+(e.type==='submitted'?'<span class="badge">'+(e.ok?'По теме':'Ручная проверка')+' · '+e.scope.length+'</span>':'<span class="badge ok">Подтверждено</span>')+'</div>').join('')+'</div>';
+ $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));a.download='events21.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+}
+$('help').onclick=()=>dialog('Как работает подбор','<p>В учебной базе три конференции и восемь вымышленных экспертов. Не вводите реальные неопубликованные работы или личные данные.</p><p>Система ищет термины в названии и аннотации по словарю. Для выбранной конференции учитываются следующие темы — '+conferences[+$('conf').value][1].map(i=>tags[i]).join(', ')+'.</p><p>При совпадении двух или более тем система предлагает до трёх экспертов по числу общих тем со статьёй. При равенстве выше стоит эксперт с меньшим номером в справочнике. Это подсказка для комитета. Нейросети в демоверсии не используются.</p><p>Конференция и название определяют уникальность заявки. Данные доступны в текущем профиле браузера. Очистка данных сайта удалит ваши изменения.</p>');
+function route(){
+ const page=Object.keys(pages).includes(location.hash.slice(1))?location.hash.slice(1):'match';
+ for(const id of Object.keys(pages)){
+ $(id).hidden=page!==id;$('to-'+id).classList.toggle('on',page===id);$('to-'+id).setAttribute('aria-current',page===id?'page':'false');
+ }
+ if(page==='journal')journal();else if(page==='metrics')dashboard();else result();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('storage',e=>{if(!e.key||e.key===StoreKey){load();route()}});
+load();route();
+
+let crBusy=false,crCurrent=null;
+function crReset(){
+ crCurrent=null;$('crPreview').hidden=true;$('crFeedback').textContent='';$('crFeedback').className='';
+}
+function crShowHistory(){
+ const box=$('crHistory');
+ try{
+  const db=crLoad(localStorage);
+  $('crSummary').textContent='Импорт из Crossref · '+db.cards.length+' '+(db.cards.length===1?'карточка':db.cards.length>=2&&db.cards.length<=4?'карточки':'карточек');
+  box.innerHTML=db.history.length?db.history.slice().reverse().map(e=>
+  '<div class="row"><div class="main"><small>'+esc(date(e.at))+' МСК · '+esc(e.kind)+' · '+(e.http?'HTTP '+esc(e.http):'Без ответа HTTP')+'</small><br><b>'+esc(e.doi||'Неверный формат DOI')+'</b><p>'+esc(e.message)+'</p></div></div>').join(''):'<p>Запросов ещё нет.</p>';
+  $('crExport').disabled=!db.history.length;
+ }catch{box.textContent='История недоступна.';$('crExport').disabled=true}
+}
+async function crRequest(event){
+ event?.preventDefault();
+ if(crBusy)return;
+ crReset();crBusy=true;
+ const controls=['crGet','crDemo','crBad','crInput'];controls.forEach(id=>$(id).disabled=true);
+ $('crFeedback').textContent='Ищу публикацию в Crossref…';
+ try{
+  const {card,event:e}=await crLookup($('crInput').value,localStorage,fetch);
+  $('crFeedback').textContent=(e.http?'HTTP '+e.http+' · ':'')+e.message;
+  $('crFeedback').className=card?'positive':'negative';
+  if(card){
+   crCurrent=card;
+   $('crPreview').hidden=false;
+   $('crTitle').textContent=card.title;
+   $('crSource').href=crEndpoint(card.doi);
+   $('crSource').textContent=card.doi;
+   $('crInfo').textContent=[card.year,card.abstract.length?'Аннотация · '+card.abstract.length+' зн.':'Только название'].filter(Boolean).join(' · ');
+   $('crApply').textContent=card.abstract?'Перенести в форму':'Перенести название';
+  }
+ }catch{$('crFeedback').className='negative';$('crFeedback').textContent='Импорт недоступен. Разрешите локальное хранение данных или введите статью вручную.'}
+ finally{crBusy=false;controls.forEach(id=>$(id).disabled=false);crShowHistory()}
+}
+$('crSearch').onsubmit=crRequest;
+$('crInput').oninput=crReset;
+$('crDemo').onclick=()=>{$('crInput').value=crExample;return crRequest()};
+$('crBad').onclick=()=>{$('crInput').value=crMissing;return crRequest()};
+$('crApply').onclick=()=>{
+ const x=crCurrent;if(!x)return;
+ function transfer(){
+  fill({c:+$('conf').value,t:x.title,a:x.abstract});
+  $('crFeedback').textContent=x.abstract?'Данные перенесены. Проверьте конференцию и текст, затем нажмите «Проверить и подобрать».':'Название перенесено. Добавьте аннотацию вручную.';
+  if(x.title.length>180||x.abstract.length>4000)$('crFeedback').textContent+=' Сократите текст до лимитов формы.';
+  $(x.abstract?'title':'abstract').focus();
+ }
+ if(($('title').value||$('abstract').value)&&($('title').value!==x.title||$('abstract').value!==x.abstract)){
+  dialog('Заменить данные формы?','<p>Текущие название и аннотация будут заменены. Сохранённые заявки останутся в журнале.</p>','Заменить',()=>{$('modal').close();transfer()});
+ }else transfer();
+};
+$('crExport').onclick=()=>{
+ try{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(crLoad(localStorage).history,null,2)],{type:'application/json'}));
+  a.download='crossref-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ }catch{toast('Не удалось выгрузить журнал импорта.')}
+};
+crShowHistory();
+</script></body></html>

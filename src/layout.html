@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рецензент · Подбор экспертов</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5842ce"/><path d="M8 11Q16 10 20 15Q24 10 32 11V27Q25 26 20 30Q15 26 8 27Z" fill="#fff"/><path d="M20 15V30" stroke="#5842ce" stroke-width="2.4"/><path d="m23 19 2 2 4-5" fill="none" stroke="#5842ce" stroke-width="1.8"/></svg>Рецензент</div>
+<nav id="nav"></nav><span class="demo"><i data-icon="lab"></i>Учебная версия</span></div></header>
+<main class="wrap">
+<div id="warning" role="alert"></div>
+<section id="match">
+<div class="intro"><h1>Подбор рецензента</h1><p>Загрузите опубликованную статью по DOI или заполните форму вручную.</p></div>
+<section class="panel cr">
+<div class="between"><h2>Импорт по DOI</h2><span class="tag">Crossref</span></div>
+<form id="crSearch" class="cr-form">
+<input id="crInput" type="text" autocomplete="off" spellcheck="false" maxlength="260" aria-label="DOI опубликованной статьи" placeholder="10.1162/tacl_a_00345 или ссылка doi.org">
+<button id="crGet" class="primary">Получить данные</button></form>
+<div class="between cr-links"><div class="cr-tools"><button id="crDemo" class="link">Пример импорта</button><button id="crBad" class="link">Пример ошибки</button></div><small>В Crossref передаётся только DOI.</small></div>
+<p id="crFeedback" role="status"></p>
+<div id="crPreview" hidden><div class="between"><div class="cr-meta"><strong id="crTitle"></strong><small id="crInfo"></small><a class="link" id="crSource" target="_blank" rel="noopener noreferrer"></a></div><button class="secondary" id="crApply">Перенести в форму</button></div></div>
+<details id="crDetails"><summary id="crSummary">Импорт из Crossref</summary>
+<p class="desc">Здесь хранятся последние 20 карточек и 100 операций этого браузера. Повтор использует сохранённую карточку. Учебная заявка появится после проверки тематики.</p>
+<button class="link" id="crExport">Скачать журнал импорта</button><div id="crHistory"></div></details>
+</section>
+<div class="columns">
+<form class="panel" id="entry" novalidate>
+<div class="between"><h2>Данные статьи</h2><button class="link" id="example" type="button"><i data-icon="copy"></i>Пример без DOI</button></div>
+<label for="conf">Конференция</label><div class="select"><select id="conf"></select></div>
+<label for="title">Название статьи</label><input id="title" maxlength="180" placeholder="Введите название работы" required>
+<div class="between label"><label for="abstract">Аннотация</label><small id="count">0 / 4 000</small></div>
+<textarea id="abstract" rows="6" required maxlength="4000" placeholder="Опишите цель, методы и результаты исследования. Минимум 30 символов."></textarea>
+<div id="error" role="alert"></div>
+<button class="primary wide" id="submit"><i data-icon="search"></i>Проверить и подобрать</button>
+<p class="hint"><i data-icon="lock"></i>Только учебные данные. Записи хранятся в этом браузере.</p>
+</form>
+<section class="panel result" id="result" tabindex="-1" aria-live="polite"></section>
+</div></section>
+<section id="journal" hidden></section><section id="metrics" hidden></section>
+<footer><span>Группа 21 · Учебный проект</span><button class="link" id="help">Как работает подбор</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalName"><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="empty">
+<div class="between"><h2>Результат подбора</h2><span class="badge">8 экспертов</span></div>
+<div class="waiting">
+<svg viewBox="0 0 310 180" width="278" aria-hidden="true">
+<ellipse cx="153" cy="94" rx="126" ry="62" fill="#f3f1ff" transform="rotate(-14 153 94)"/><ellipse cx="154" cy="94" rx="143" ry="45" stroke="#bdb4f0" stroke-dasharray="4 5" fill="none" transform="rotate(-17 154 94)"/>
+<g transform="rotate(-12 135 88)"><rect x="94" y="30" width="86" height="116" rx="10" stroke="#ac9de9" fill="#e1dcff" stroke-width="2"/></g>
+<rect x="113" y="27" width="89" height="119" rx="10" fill="white" stroke="#7761df" stroke-width="2.5"/>
+<path d="M130 48H155M130 62H185M130 74H179M130 86H184M130 98H170M130 110H160" stroke="#d4cbfd" stroke-width="5" stroke-linecap="round"/><path d="M130 48H155" stroke="#7257d4" stroke-width="5" stroke-linecap="round"/>
+<path d="M213 124L240 151" stroke="#4735ac" stroke-width="13" stroke-linecap="round"/><circle cx="194" cy="105" r="32" fill="#f6f7ff" stroke="#5946c9" stroke-width="7"/><circle cx="194" cy="97" r="9" fill="#8875ed"/><path d="M177 119C177 102 211 102 211 119Q194 133 177 119" fill="#8875ed"/>
+<path d="M62 65l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#9381f4"/><path d="M235 21l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#31af90"/><circle cx="78" cy="133" r="5" fill="#43ba9c"/><circle cx="264" cy="83" r="4" fill="#b5aaf8"/>
+</svg>
+<h3>Здесь появятся рекомендации</h3><p>Укажите название и аннотацию. Система проверит совпадение тем и предложит до трёх рецензентов.</p>
+</div>
+<div class="note"><i data-icon="info"></i><span>Решение принимает программный комитет. Статьи с низким совпадением остаются на ручной проверке.</span></div></template>
+<script>/*CODE*/</script></body></html>

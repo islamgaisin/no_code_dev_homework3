@@ -1,0 +1,290 @@
+{
+  "mode": "Node.js, actual REST API, simulated DOM and browser storage, no participants",
+  "runtime": "v24.24.0",
+  "traffic": [
+    {
+      "timeUTC": "2026-12-26T10:47:33.203Z",
+      "method": "GET",
+      "url": "https://api.crossref.org/works/10.1162/tacl_a_00345",
+      "http": 200,
+      "contentType": "application/json",
+      "allowOrigin": "*",
+      "metadata": {
+        "DOI": "10.1162/tacl_a_00345",
+        "title": "Syntactic Structure Distillation Pretraining for Bidirectional Encoders",
+        "publisher": "MIT Press",
+        "abstractProvided": true
+      }
+    },
+    {
+      "timeUTC": "2026-12-26T10:47:33.661Z",
+      "method": "GET",
+      "url": "https://api.crossref.org/works/10.5555/reviewer21-invalid-20261226",
+      "http": 404,
+      "contentType": "text/plain",
+      "allowOrigin": "*",
+      "error": "Resource not found."
+    },
+    {
+      "timeUTC": "2026-12-26T10:47:36.518Z",
+      "method": "GET",
+      "url": "https://api.crossref.org/works/10.18653/v1/d19-1371",
+      "http": 200,
+      "contentType": "application/json",
+      "allowOrigin": "*",
+      "metadata": {
+        "DOI": "10.18653/v1/d19-1371",
+        "title": "SciBERT: A Pretrained Language Model for Scientific Text",
+        "publisher": "Association for Computational Linguistics",
+        "abstractProvided": false
+      }
+    }
+  ],
+  "steps": [
+    {
+      "label": "Учебный журнал при старте",
+      "requests": 0,
+      "cards": 0,
+      "events": 3,
+      "metrics": {
+        "n": 2,
+        "fit": 1,
+        "review": 1,
+        "assigned": 1,
+        "share": "100%"
+      },
+      "notice": ""
+    },
+    {
+      "label": "Импорт по DOI",
+      "requests": 1,
+      "cards": 1,
+      "events": 3,
+      "metrics": {
+        "n": 2,
+        "fit": 1,
+        "review": 1,
+        "assigned": 1,
+        "share": "100%"
+      },
+      "notice": "HTTP 200 · Название и аннотация получены. Проверьте данные перед переносом."
+    },
+    {
+      "label": "Перенос и проверка тематики",
+      "requests": 1,
+      "cards": 1,
+      "events": 4,
+      "metrics": {
+        "n": 3,
+        "fit": 2,
+        "review": 1,
+        "assigned": 1,
+        "share": "50%"
+      },
+      "notice": "Данные перенесены. Проверьте конференцию и текст, затем нажмите «Проверить и подобрать»."
+    },
+    {
+      "label": "Повтор по ссылке DOI и повторная подача",
+      "requests": 1,
+      "cards": 1,
+      "events": 4,
+      "metrics": {
+        "n": 3,
+        "fit": 2,
+        "review": 1,
+        "assigned": 1,
+        "share": "50%"
+      },
+      "notice": "Данные перенесены. Проверьте конференцию и текст, затем нажмите «Проверить и подобрать»."
+    },
+    {
+      "label": "Несуществующий DOI",
+      "requests": 2,
+      "cards": 1,
+      "events": 4,
+      "metrics": {
+        "n": 3,
+        "fit": 2,
+        "review": 1,
+        "assigned": 1,
+        "share": "50%"
+      },
+      "notice": "HTTP 404 · Crossref не нашёл публикацию. Проверьте DOI или заполните форму вручную."
+    },
+    {
+      "label": "Подтверждение назначения",
+      "requests": 2,
+      "cards": 1,
+      "events": 5,
+      "metrics": {
+        "n": 3,
+        "fit": 2,
+        "review": 1,
+        "assigned": 2,
+        "share": "100%"
+      },
+      "notice": "HTTP 404 · Crossref не нашёл публикацию. Проверьте DOI или заполните форму вручную."
+    },
+    {
+      "label": "Запись без аннотации",
+      "requests": 3,
+      "cards": 2,
+      "events": 5,
+      "metrics": {
+        "n": 3,
+        "fit": 2,
+        "review": 1,
+        "assigned": 2,
+        "share": "100%"
+      },
+      "notice": "HTTP 200 · В Crossref нет аннотации. Перенесите название и добавьте аннотацию вручную."
+    }
+  ],
+  "imports": [
+    {
+      "at": "2026-12-26T10:47:28.641Z",
+      "doi": "10.1162/tacl_a_00345",
+      "kind": "imported",
+      "http": 200,
+      "calls": 1,
+      "message": "Название и аннотация получены. Проверьте данные перед переносом.",
+      "title": "Syntactic Structure Distillation Pretraining for Bidirectional Encoders",
+      "abstractChars": 1253,
+      "cardCount": 1
+    },
+    {
+      "at": "2026-12-26T10:47:33.404Z",
+      "doi": "10.1162/tacl_a_00345",
+      "kind": "cached",
+      "http": null,
+      "calls": 0,
+      "message": "Карточка уже сохранена. Повторный запрос не потребовался.",
+      "title": "Syntactic Structure Distillation Pretraining for Bidirectional Encoders",
+      "abstractChars": 1253,
+      "cardCount": 1
+    },
+    {
+      "at": "2026-12-26T10:47:33.419Z",
+      "doi": "10.5555/reviewer21-invalid-20261226",
+      "kind": "missing",
+      "http": 404,
+      "calls": 1,
+      "message": "Crossref не нашёл публикацию. Проверьте DOI или заполните форму вручную.",
+      "cardCount": 1
+    },
+    {
+      "at": "2026-12-26T10:47:33.665Z",
+      "doi": "10.18653/v1/d19-1371",
+      "kind": "partial",
+      "http": 200,
+      "calls": 1,
+      "message": "В Crossref нет аннотации. Перенесите название и добавьте аннотацию вручную.",
+      "title": "SciBERT: A Pretrained Language Model for Scientific Text",
+      "abstractChars": 0,
+      "cardCount": 2
+    }
+  ],
+  "educationalLog": [
+    {
+      "type": "submitted",
+      "id": 1,
+      "c": 1,
+      "t": "Анализ успеваемости студентов онлайн-курсов",
+      "at": "2026-12-01T10:00:00Z",
+      "training": true,
+      "scope": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "ranked": [
+        {
+          "id": 4,
+          "match": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "id": 5,
+          "match": [
+            6,
+            9,
+            11
+          ]
+        },
+        {
+          "id": 2,
+          "match": [
+            6
+          ]
+        }
+      ],
+      "ok": true,
+      "abstractChars": 119
+    },
+    {
+      "type": "submitted",
+      "id": 2,
+      "c": 0,
+      "t": "Архитектура городских площадей XIX века",
+      "at": "2026-12-01T10:01:00Z",
+      "training": true,
+      "scope": [],
+      "ranked": [],
+      "ok": false,
+      "abstractChars": 92
+    },
+    {
+      "type": "assigned",
+      "id": 1,
+      "who": 4,
+      "at": "2026-12-01T10:03:00Z",
+      "training": true
+    },
+    {
+      "type": "submitted",
+      "id": 3,
+      "c": 0,
+      "t": "Syntactic Structure Distillation Pretraining for Bidirectional Encoders",
+      "at": "2026-12-26T10:47:33.376Z",
+      "training": true,
+      "scope": [
+        0,
+        4
+      ],
+      "ranked": [
+        {
+          "id": 0,
+          "match": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": 2,
+          "match": [
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "match": [
+            4
+          ]
+        }
+      ],
+      "ok": true,
+      "abstractChars": 1253
+    },
+    {
+      "type": "assigned",
+      "id": 3,
+      "who": 0,
+      "at": "2026-12-26T10:47:33.664Z",
+      "training": true
+    }
+  ]
+}
